@@ -261,4 +261,8 @@ dialog header{display:flex;align-items:center;justify-content:space-between;font
 #inspBody :is(.lawson,.axis-note)~table td:first-child{width:46%;padding-right:10px;color:var(--muted)}
 #inspBody :is(.lawson,.axis-note)~table .chip{display:inline-block;background:var(--chip);padding:2px 5px;color:var(--hi-text);font:450 12px/1.4 var(--sans);margin:2px 3px;border-radius:4px}
 #inspPanel .tabs [role=tab]{white-space:nowrap}
-#inspPanel .tabs[role=tablist]{flex-wrap:nowrap;gap:14px}
+#inspPanel .tabs[role=tablist]{flex-wrap:nowrap;gap:12px}
+#inspPanel .tabs [role=tab]{font-size:13px;gap:6px}
+#inspBody table td a.chip.src{display:inline-flex!important;align-items:center;vertical-align:middle}
+/* Narrow phones: a slightly taller view keeps the machine clear of the two toolbars. */
+@media(max-width:359px){.view{height:clamp(416px,57svh,570px)}}

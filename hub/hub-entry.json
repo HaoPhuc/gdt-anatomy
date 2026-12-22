@@ -1,0 +1,98 @@
+{
+ "note": "For the hub session. url, href and repo stay null until the owner publishes this study. code is the next free study number.",
+ "accent": "#e7c05a",
+ "keyFigure": [
+  "12 T",
+  "mirror field"
+ ],
+ "lawson": {
+  "name": "GDT",
+  "year": 2018,
+  "shot": "average of repeated identical shots",
+  "Ti_keV": 0.45,
+  "Te_keV": 0.45,
+  "n_i_m3": 1.1e+19,
+  "tau_E_s": 0.0006,
+  "nTtau_keV_s_m3": 3000000000000000.0,
+  "source": {
+   "title": "Continuing progress toward fusion energy breakeven and gain as measured against the Lawson criteria, Table II",
+   "who": "Wurzel and Hsu",
+   "url": "https://arxiv.org/abs/2505.03834",
+   "accessed": "2026-12-22"
+  },
+  "caveat": "Ion temperature assumed equal to electron temperature, ion density taken from electron density. Warm plasma only: the fast ions near 10 keV are left out."
+ },
+ "families": {
+  "code": "Study 0N",
+  "name": "Magnetic Mirror",
+  "deviceName": "GDT",
+  "topology": "mirror",
+  "fieldTag": "Axial field · Mirror ratio 35",
+  "accent": "#e7c05a",
+  "keyFigure": [
+   "12 T",
+   "mirror field"
+  ],
+  "hero": "/heroes/hero-gdt-cutaway.webp",
+  "heroSmall": "/heroes/hero-gdt-cutaway-900.webp",
+  "heroThumb": "/heroes/hero-gdt-cutaway-240.webp",
+  "heroAlt": "Gas Dynamic Trap cutaway showing a long central cell with coils, two small mirror coils, two expander tanks, neutral beam injectors and pink plasma that narrows at both mirrors",
+  "heroCaption": "GDT · Magnetic mirror",
+  "status": "Local study",
+  "live": false,
+  "external": true,
+  "href": null,
+  "actionLabel": "Open 3D study",
+  "summary": "Magnetic mirror machine at the Budker Institute in Novosibirsk. Ten solenoid coils, two cone coils and two pulsed 12 T mirror coils hold deuterium plasma heated by eight neutral beams."
+ },
+ "devices": {
+  "id": "gdt",
+  "name": "GDT",
+  "kind": "Magnetic mirror",
+  "topology": "mirror",
+  "sync": false,
+  "url": null,
+  "status": "local",
+  "description": "Gas Dynamic Trap at the Budker Institute, drawn from the layout published in 2026. Open the cutaway to follow the plasma through both mirrors, take a mirror coil apart, and compare the machine on the Lawson chart. Internal hardware is schematic.",
+  "repo": null,
+  "thumb": "/heroes/gdt-cutaway.webp",
+  "thumbLabel": "GDT cutaway showing the central cell, mirror coils, expander tanks and plasma",
+  "views": {
+   "cutaway": {
+    "src": "/heroes/gdt-cutaway.webp",
+    "label": "Cutaway",
+    "caption": "Plasma between the two mirrors, with the coils, limiters and end absorbers opened to view."
+   },
+   "exploded": {
+    "src": "/heroes/gdt-exploded.webp",
+    "label": "Exploded",
+    "caption": "Coils, central cell, end tanks, beam injectors and supports separated."
+   },
+   "mirror": {
+    "src": "/heroes/gdt-mirror.webp",
+    "label": "Mirror coil",
+    "caption": "Outer winding, inner winding and schematic case of one mirror coil.",
+    "fit": "whole"
+   }
+  },
+  "specs": [
+   [
+    "Field",
+    "0.35 T midplane · 12 T mirrors"
+   ],
+   [
+    "Mirror to mirror",
+    "7 m"
+   ],
+   [
+    "Neutral beams",
+    "8 injectors · 5 MW · 25 keV"
+   ],
+   [
+    "Model scope",
+    "14 components · 49 pieces"
+   ]
+  ],
+  "links": []
+ }
+}

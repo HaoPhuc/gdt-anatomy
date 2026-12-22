@@ -1,0 +1,37 @@
+// GDT: counts, published figures, cutaway, the beam and microwave parts and link round trips.
+await settle();
+const n=id=>A.piecesOf.get(id).length,G=MachineGeometry,rows=id=>A.docs.PARTS.find(p=>p.id===id).specs;
+const shows=(id,label,text)=>rows(id).some(r=>r[0]===label&&String(r[1]).includes(text));
+ok(n('cellCoils')===12&&n('mirrorCoils')===2&&n('expanderCoils')===6,'twelve cell coils, two mirror coils, six expander coils');
+ok(n('nbi')===8&&n('dumps')===8,'eight injectors and eight dumps');
+ok(['expanders','endPlates','limiters','gas'].every(id=>n(id)===2)&&n('gun')===1,'both ends are complete, one arc generator');
+ok(shows('mirrorCoils','Field in the mirror','12 T')&&shows('cellCoils','Field at the midplane','0.35 T')&&shows('mirrorCoils','Mirror ratio','35'),'fields and ratio match table 2 of the 2026 paper');
+ok(Math.round(12/.35)===34,'12 T over 0.35 T rounds to 34, close to the published 35');
+ok(document.querySelectorAll('#inspBody .winding g[transform]').length===G.ART.coils.length,'overview draws each coil');
+ok([...document.querySelectorAll('#kfRow .value')].map(e=>e.textContent.replace(/\s+/g,' ').trim()).join('|')==='12 T|35|7 m|5 MW','key figures read 12 T, 35, 7 m and 5 MW');
+ok(document.title.includes('GDT')||document.title.includes('Gas Dynamic Trap'),'the page has its own title');
+ok(!/magnum|differ\.nl|skimmer|cryostat/i.test(document.body.textContent),'nothing of the example machine is left on the page');
+// The arc generator stands east, the wide absorber west.
+const gunBox=A.boxOfPart("gun");
+ok(gunBox.min.x>0,'the arc generator is at the east end');
+document.querySelector('#bCut').click();await settle();
+ok(A.state.cut&&A.piecesOf.get('plasma')[0].children[0].visible,'cutaway shows the plasma');
+document.querySelector('#plasmaSwitch').click();await settle();
+ok(!A.state.plasma&&!A.piecesOf.get('plasma')[0].children[0].visible&&location.hash.includes('plasma=0'),'plasma switch hides it and updates the link');
+document.querySelector('#plasmaSwitch').click();
+A.select('centralCell');await settle();
+const front=A.piecesOf.get('centralCell')[0].children.filter(m=>m.userData.mode==='front');
+ok(front.length&&front.every(m=>!m.visible),'selection keeps the cutaway open');
+const chosen=A.piecesOf.get('cellCoils')[3];
+A.select('cellCoils',chosen);document.dispatchEvent(new KeyboardEvent('keydown',{key:'i',bubbles:true}));await settle();
+ok(A.iso.focus===chosen,'I keeps the selected coil');
+ok(document.getElementById('record').textContent.includes('57 to 64.5 cm'),'that coil shows its own radii');
+A.keep('Coil pack');await settle();
+const url=A.linkOf();A.endInspect();await settle();A.applyLink(url);await settle();
+ok(A.iso.focus===chosen&&A.iso.pins.includes('Coil pack'),'the link restores the coil and its sheet');
+A.endInspect();A.select(null);await settle();
+A.pathView();await settle();
+ok(A.state.cut&&!A.iso.part&&inside(A.screenRectOf('plasma'),freeRect()),'plasma view frames the whole column');
+A.inspect('nbi',A.piecesOf.get('nbi')[2]);A.setApart(true);A.setStep(2);A.setGhost(false);await settle();
+ok(A.iso.step===2&&A.iso.apart&&inside(A.screenRectOf('nbi'),freeRect()),'the injector separates in steps and stays in frame');
+return out;

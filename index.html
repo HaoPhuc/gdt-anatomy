@@ -239,9 +239,9 @@ const srcById = new Map(DOCS.SOURCES.map((s) => [s.id, s]));
 const slug = (t) => String(t).toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
 
 // ---------- Evidence: every value carries a tag, and the page says what each tag means ----------
-const TAGS = { measured: 'Photo measurement', photo: 'Photo estimate', std: 'Standard reference', derived: 'Derived', assumed: 'Assumed', awaiting: 'Awaiting owner data', verify: 'To verify' };
-const TAG_KEY = { measured: 'measured on a photo whose scale was fitted to parts of known size (method in MEASUREMENTS.md)', photo: 'estimated from photographs', std: 'follows from a published standard; the machine\'s own part is not published',
-  derived: 'worked out from tagged values', assumed: 'picked for the drawing; the real part may differ', awaiting: 'no source gives it; the owner has been asked',
+const TAGS = { measured: 'Read from a figure', photo: 'Photo estimate', std: 'Standard reference', derived: 'Derived', assumed: 'Assumed', awaiting: 'Not found', verify: 'To verify' };
+const TAG_KEY = { measured: 'read from a published drawing or plot against its own scale', photo: 'estimated from photographs', std: 'follows from a published standard; the machine\'s own part is not published',
+  derived: 'worked out from tagged values', assumed: 'picked for the drawing; the real part may differ', awaiting: 'none of the opened sources gives it',
   verify: 'drafted (or the starter\'s demonstration value) and not yet read on its source; must not survive into a shared page' };
 const tagLabel = (t) => (srcById.has(t) ? `Published · ${t}` : TAGS[t] || t);
 // A tag is a source id, an evidence word, or a list of them (['S7', 'verify'] while a drafted value waits to be read).
@@ -315,7 +315,9 @@ function checkData(subNames) {
     if (!l.length) console.error(`No tag on ${where}`);
     for (const t of l) if (!tagOk(t)) console.error(`Unknown tag "${t}" on ${where}`);
   }
-  const cited = new Set([...allRows().flatMap((r) => (r[1] == null ? [] : tagList(r[1]))), ...DOCS.PARTS.flatMap((p) => p.sources || [])]);
+  // Ids quoted in the page text and the chart count as citations too.
+  const quoted = JSON.stringify([DOCS.PAGE, DOCS.LAWSON]).match(/\bS\d+\b/g) || [];
+  const cited = new Set([...quoted, ...allRows().flatMap((r) => (r[1] == null ? [] : tagList(r[1]))), ...DOCS.PARTS.flatMap((p) => p.sources || [])]);
   for (const s of DOCS.SOURCES) {
     if (!cited.has(s.id) && !s.background) console.error(`Source ${s.id} is cited by nothing: cite it, or mark it background: true`);
     if (!s.who || !s.title) console.error(`Source ${s.id} needs who published it and a title`);
@@ -1575,6 +1577,7 @@ function lawsonPane(box){
  for(const t of [.01,.1,1,10,100].filter(t=>t>=L.t[0]&&t<=L.t[1])){put('line',{class:'grid',x1:X(t),x2:X(t),y1:m.t,y2:h-m.b});put('text',{x:X(t),y:h-m.b+19,'text-anchor':'middle'},String(t))}
  put('text',{x:(m.l+w-m.r)/2,y:h-4,'text-anchor':'middle'},'Ion temperature (keV)');
  if(L.curve)put('path',{class:'curve',d:L.curve.points.map(([t,n],i)=>(i?'L':'M')+X(t).toFixed(1)+' '+Y(n).toFixed(1)).join('')});
+ if(L.curve?.label)put('text',{class:'ref',x:X(L.curve.label[1]),y:Y(L.curve.label[2]),'text-anchor':'middle'},L.curve.label[0]);
  for(const p of L.points){
    const c=put('circle',{class:'pt '+p.kind,cx:X(p.t),cy:Y(p.n),r:p.kind==='own'?6:4});
    const tip=document.createElementNS(ns,'title');tip.textContent=p.name+' · '+p.t+' keV · '+p.n.toExponential(1)+' keV s m⁻³';c.append(tip);
@@ -1830,7 +1833,7 @@ function setupInput(){
 
 function specTable(rows) {
   const t = el('table');
-  // An 'awaiting' row has no value (null): its chip alone says "Awaiting owner data", on screen and in print.
+  // An 'awaiting' row has no value (null): its chip alone says "Not found", on screen and in print.
   for (const [label, value, tg] of rows) { const tr = el('tr'), td = el('td', 'num', value == null || tagList(tg).includes('awaiting') ? '' : value); td.append(...chips(tg)); tr.append(el('td', '', label), td); t.append(tr); }
   return t;
 }

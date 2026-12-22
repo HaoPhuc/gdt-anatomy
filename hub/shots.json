@@ -1,0 +1,8 @@
+{
+ "id": "gdt",
+ "shots": [
+  { "name": "cutaway", "js": "__app.setMode('cut'); __app.setPlasma(true); __app.homeView();", "widths": [1800, 900, 240] },
+  { "name": "exploded", "js": "__app.setMode('explode'); __app.setSpread(1.3); __app.homeView();", "widths": [1100] },
+  { "name": "mirror", "js": "__app.homeView(); __app.setMode('full'); __app.inspect('mirrorCoils', __app.piecesOf.get('mirrorCoils')[0]); __app.setGhost(false); __app.setApart(true);", "widths": [1100] }
+ ]
+}
