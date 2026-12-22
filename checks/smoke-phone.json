@@ -1,0 +1,108 @@
+{
+ "scenarios": [
+  {
+   "name": "phone",
+   "w": 390,
+   "h": 844,
+   "reduced": true,
+   "dpr": 2,
+   "mobile": true,
+   "hash": "#part=cellCoils",
+   "steps": [
+    {
+     "jsFile": [
+      "common.js",
+      "fixture.js",
+      "layout.js"
+     ]
+    },
+    {
+     "jsFile": [
+      "common.js",
+      "fixture.js",
+      "phone.js"
+     ]
+    },
+    {
+     "shot": "phone-inspect"
+    }
+   ]
+  },
+  {
+   "name": "phone-home",
+   "w": 390,
+   "h": 844,
+   "reduced": true,
+   "dpr": 2,
+   "mobile": true,
+   "steps": [
+    {
+     "jsFile": [
+      "common.js",
+      "fixture.js",
+      "settled.js"
+     ]
+    },
+    {
+     "shot": "phone-home"
+    }
+   ]
+  },
+  {
+   "name": "phone-chart",
+   "w": 390,
+   "h": 844,
+   "reduced": true,
+   "dpr": 2,
+   "mobile": true,
+   "steps": [
+    {
+     "jsFile": [
+      "common.js",
+      "fixture.js",
+      "chart.js"
+     ]
+    },
+    {
+     "shot": "phone-chart"
+    }
+   ]
+  },
+  {
+   "name": "tablet",
+   "w": 820,
+   "h": 1180,
+   "reduced": true,
+   "mobile": true,
+   "steps": [
+    {
+     "jsFile": [
+      "common.js",
+      "fixture.js",
+      "layout.js"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "phone-small",
+   "w": 320,
+   "h": 640,
+   "reduced": true,
+   "dpr": 2,
+   "mobile": true,
+   "steps": [
+    {
+     "jsFile": [
+      "common.js",
+      "fixture.js",
+      "layout.js"
+     ]
+    },
+    {
+     "shot": "phone-small"
+    }
+   ]
+  }
+ ]
+}
