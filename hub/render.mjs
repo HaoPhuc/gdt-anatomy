@@ -63,7 +63,7 @@ try {
   }
   ws.close();
   execFileSync('python', ['-c', `
-import os, sys, json
+import os, sys, json, shutil
 from PIL import Image
 raw, out, dev, shots = sys.argv[1], sys.argv[2], sys.argv[3], json.loads(sys.argv[4])
 for s in shots:
@@ -75,6 +75,7 @@ for s in shots:
         suffix = '' if px == s['widths'][0] else '-%d' % px
         dst = os.path.join(out, '%s-%s%s.webp' % (dev, s['name'], suffix))
         crop.resize((px, max(1, round(h * px / w))), Image.LANCZOS).save(dst, 'WEBP', quality=88, method=6)
+        if s['name'] == 'cutaway': shutil.copyfile(dst, os.path.join(out, 'hero-' + os.path.basename(dst)))
         print('wrote', os.path.basename(dst), px, 'from', w, os.path.getsize(dst), 'bytes')
 `, raw, HUB, id, JSON.stringify(shots)], { stdio: 'inherit' });
 } finally {

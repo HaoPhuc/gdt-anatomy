@@ -1951,7 +1951,7 @@ function renderRecord() {
     b.onmouseleave=b.onblur=()=>{state.hover=null;refreshLit()};
     box.append(b);
   }
-  box.append(specs,el('p','sourceNote','Drawn from '+(p.basis==='spec'?'published parameters':'public descriptions with schematic dimensions')+'.'));
+  box.append(specs,el('p','sourceNote',p.basis==='spec'?'Main positions and sizes from published text and drawings. Details are schematic.':'Shape and details are schematic. Only the tagged values are published.'));
   if(!comesApart(id))box.append(el('p','sourceNote','Shown as a fixed assembly. No removable joint is modelled.'));
   box.append(el('h3','','Sources'));
   const used = new Set([...(p.specs || []).flatMap((r) => tagList(r[2])), ...Object.values(p.pieces || {}).flat().flatMap((r) => tagList(r[2])), ...joins.flatMap((j) => j[3])]);
