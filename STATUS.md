@@ -1,14 +1,17 @@
 # Status
 
-Updated 23 December 2026.
+Updated 23 December 2026. The study is complete and committed locally. Nothing is pushed or published.
 
-| Part | State |
+| Check | Result |
 | --- | --- |
-| Viewer, styles, chart | Done. Phone checks pass with stand-in geometry. |
-| Data and page text | Done. The release data check passes. |
-| 3D model | In progress: `machine.js` and `checks/geometry.mjs`. Until they are committed, the page cannot show the machine. |
-| Browser checks on the real model | Not run yet. |
-| Independent review | Not done yet. |
-| Hub entry | Written. The renders are not made yet. |
+| Data, release mode | 9 sections, 0 failures |
+| Geometry | 54 checks, all pass |
+| Browser: core, look, phone | 69, 82 and 36 checks, all pass |
+| Browser: every window size in all four themes | All pass |
+| Packed offline file | 19 checks, all pass |
+| Independent review of numbers and code | 12 findings, all fixed |
+| Hub renders | Cutaway at 1800, 900 and 240 px, exploded and mirror coil at 1100 px |
 
-Next: add the model, run every check in [README.md](README.md), look at the screenshots, have the numbers reviewed, make the renders, commit.
+Not checked: other browsers than Chrome, voice control, hand control, a real phone.
+
+The open data gaps are listed in [README.md](README.md). Publishing, the study number and the hub links are the owner's decision.

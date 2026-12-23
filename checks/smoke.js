@@ -58,9 +58,9 @@ A.select(FIX.coils); await settle();
 ok(document.querySelector('#record h2')?.textContent.includes(D.PARTS.find((p) => p.id === FIX.coils).name), 'select shows the part record');
 ok(location.hash.includes('select='+FIX.coils), `select is in the address (${location.hash})`);
 A.select(FIX.awaits); await settle();
-// A value no source gives shows "Awaiting owner data" and no number.
+// A value no source gives shows "Not found" and no number.
 const wait = [...document.querySelectorAll('#record td.num')].find((td) => td.querySelector('.chip.awaiting'));
-ok(wait && wait.textContent.trim() === 'Awaiting owner data', `an awaiting row reads "Awaiting owner data" (${wait ? wait.textContent.trim() : 'none'})`);
+ok(wait && wait.textContent.trim() === 'Not found', `an awaiting row reads "Not found" (${wait ? wait.textContent.trim() : 'none'})`);
 
 // Inspect: the part alone, framed in the free rect below the bar, the rest a ghost.
 A.inspect(FIX.kit); await settle();
@@ -99,7 +99,7 @@ ok(inside(h2, vis, 1) && inside(sh, document.querySelector('canvas').getBounding
 // Sheets come from SUBMAP; Two sub-parts of different parts find theirs.
 ok(!!A.sheetKey(FIX.kit, FIX.sub) && !!A.sheetKey(FIX.coils, FIX.coilSub), 'sub-parts find their sheets through SUBMAP');
 const rec = document.getElementById('record').textContent;
-ok(/Good to know/.test(rec) && /Assumed|Awaiting owner data/.test(rec), 'the record says what is assumed or missing');
+ok(/Good to know/.test(rec) && /Assumed|Not found/.test(rec), 'the record says what is assumed or missing');
 
 // Links: the address holds the state; applying it again gives the same state.
 const link = location.hash;

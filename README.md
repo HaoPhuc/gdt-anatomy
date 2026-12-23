@@ -36,13 +36,13 @@ Voice and hand control are optional. Voice uses the browser speech service, whic
 
 Units are centimetres. X is the machine axis with +X to the east, Z is up, and X = 0 is the midplane.
 
-| Label | Meaning |
+| Label on the page | Meaning |
 | --- | --- |
-| S1 to S13 | Published. The source was opened and the value found there. |
-| Measured | Read from a published figure. About ±3 cm for positions and ±1 cm for coil radii. |
+| Published · S1 to S13 | The source was opened and the value found there. |
+| Read from a figure | Read from a published figure against its own scale. About ±3 cm for positions and ±1 cm for coil radii. |
 | Derived | Calculated from published values. |
 | Assumed | A drawing choice. |
-| Awaiting | No public value was found. The field stays empty. |
+| Not found | No public value was found. The field stays empty. |
 
 [PLAN-1.md](PLAN-1.md) explains how positions were read. The main sources are the 2026 status paper (S1), the operator's 2025 report (S11) and the 2017 review (S2). The page lists all of them with links.
 

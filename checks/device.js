@@ -6,7 +6,8 @@ ok(n('cellCoils')===12&&n('mirrorCoils')===2&&n('expanderCoils')===6,'twelve cel
 ok(n('nbi')===8&&n('dumps')===8,'eight injectors and eight dumps');
 ok(['expanders','endPlates','limiters','gas'].every(id=>n(id)===2)&&n('gun')===1,'both ends are complete, one arc generator');
 ok(shows('mirrorCoils','Field in the mirror','12 T')&&shows('cellCoils','Field at the midplane','0.35 T')&&shows('mirrorCoils','Mirror ratio','35'),'fields and ratio match table 2 of the 2026 paper');
-ok(Math.round(12/.35)===34,'12 T over 0.35 T rounds to 34, close to the published 35');
+const num=(id,label)=>parseFloat(rows(id).find(r=>r[0]===label)[1]),ratio=num('mirrorCoils','Field in the mirror')/num('cellCoils','Field at the midplane');
+ok(Math.abs(ratio-num('mirrorCoils','Mirror ratio'))<1.5,'the two published fields give '+ratio.toFixed(1)+', close to the published ratio');
 ok(document.querySelectorAll('#inspBody .winding g[transform]').length===G.ART.coils.length,'overview draws each coil');
 ok([...document.querySelectorAll('#kfRow .value')].map(e=>e.textContent.replace(/\s+/g,' ').trim()).join('|')==='12 T|35|7 m|5 MW','key figures read 12 T, 35, 7 m and 5 MW');
 ok(document.title.includes('GDT')||document.title.includes('Gas Dynamic Trap'),'the page has its own title');

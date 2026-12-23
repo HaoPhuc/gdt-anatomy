@@ -266,3 +266,8 @@ dialog header{display:flex;align-items:center;justify-content:space-between;font
 #inspBody table td a.chip.src{display:inline-flex!important;align-items:center;vertical-align:middle}
 /* Narrow phones: a slightly taller view keeps the machine clear of the two toolbars. */
 @media(max-width:359px){.view{height:clamp(416px,57svh,570px)}}
+/* Three or four tabs share one row. Icons go first, then size, so no label is cut. */
+#inspPanel .tabs button[role=tab]{flex:none}
+@media(max-width:1500px){#inspPanel .tabs [role=tab] svg{display:none}}
+@media(max-width:1430px){#inspPanel .tabs[role=tablist]:has(#tPart:not([hidden])){gap:7px}
+ #inspPanel .tabs:has(#tPart:not([hidden])) button[role=tab]{font-size:12px;letter-spacing:-.03em;padding-inline:0}}

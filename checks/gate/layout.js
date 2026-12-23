@@ -45,7 +45,9 @@ async function checkLayout(state, o = {}) {
     if (r.width < 1 || r.height < 1) continue;
     const { box, scroller } = clipOf(e);
     // Wholly out of sight: a skip link, a closed drawer, a row scrolled out of its list. Reachable another way.
-    if (!meets(r, box)) { parked++; continue; }
+    // So is a row whose last 2 px or less show at the scroll edge: its centre rounds onto the neighbour.
+    const sliver = scroller => scroller && Math.min(r.bottom, box.bottom) - Math.max(r.top, box.top) <= 2;
+    if (!meets(r, box) || sliver(scroller)) { parked++; continue; }
     const inWindow = r.left >= -0.5 && r.top >= -0.5 && r.right <= W + 0.5 && r.bottom <= H + 0.5;
     const isParked = cfg.parkedOk && e.closest(cfg.parkedOk);
     if (!inWindow && !scroller && !isParked) clipped.push(nameOf(e));

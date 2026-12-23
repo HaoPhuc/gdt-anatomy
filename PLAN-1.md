@@ -25,7 +25,7 @@ Every value read this way carries the tag `measured`, never the paper's own sour
 | Limiters | −330, opening r 4 | +326, opening r 4 |
 | End plates (absorbers) | −534, r 74 | +445, r 37, central opening for the arc generator |
 | Arc plasma generator | none | tip +448 to +470 (r 8.5), body +470 to +558 (r 10.5) |
-| Gas valve | none drawn | +337, below |
+| Gas valve | −340, below, not labelled | +337, below |
 | Neutral beam (along its own axis, s from the crossing point) | port duct r 14.5 from the cell wall to s 134 · neck r 18 to s 172 · neutraliser tank r 37 from s 175 to 254 · neck r 10 to s 270 · ion source r 25 from s 270 to 346 | dump duct r 14.5 to s 135 · dump box r 19 from s 138 to 178 |
 
 Beams cross the axis at 45° near the midplane: they come from the west and end in dumps on the east side.

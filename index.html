@@ -1661,8 +1661,13 @@ function reference(){
    for(const [name,rows] of Object.entries(p.pieces||{}))box.append(el('h3','',name),specTable(rows));
  }
  for(const d of Object.values(DOCS.SUBDOCS))box.append(el('h3','',d.title),specTable(d.rows),el('p','',d.note));
- if(DOCS.LAWSON)box.append(el('h2','','Lawson chart values'),specTable(DOCS.LAWSON.points.map(p=>[p.name+' · '+p.what,p.t+' keV · '+p.n.toExponential(1)+' keV s m⁻³',p.tag])));
- if(PAGE.claims){box.append(el('h2','','Company claims'),el('p','',PAGE.claims.lead));for(const [t,refs] of PAGE.claims.rows)box.append(el('p','',t+' ('+refs.join(', ')+')'))}
+ const cite=(t,refs)=>el('p','',t+(refs?.length?' ('+refs.join(', ')+')':''));
+ box.append(el('h2','','How the parts connect'),specTable(DOCS.JOINS.map(([x,y,note,tags])=>[[x,y].map(id=>DOCS.PARTS.find(p=>p.id===id).name).join(' and '),note,tags])));
+ if(PAGE.run){box.append(el('h2','',PAGE.run.title),cite(PAGE.run.lead));for(const [t,d,,refs] of PAGE.run.steps)box.append(cite(t+'. '+d,refs))}
+ if(PAGE.story){box.append(el('h2','','The story so far'));for(const [when,what,refs] of PAGE.story)box.append(cite(when+': '+what,refs))}
+ if(DOCS.LAWSON){const L=DOCS.LAWSON;box.append(el('h2','','Lawson chart values'),specTable([...L.points.map(p=>[p.name+' · '+p.what,p.t+' keV · '+p.n.toExponential(1)+' keV s m⁻³',p.tag]),[L.curve.name,L.curve.what,L.curve.tag]]));for(const [t,refs] of L.notes)box.append(cite(t,refs))}
+ if(DOCS.NOT_DRAWN)box.append(el('h2','','Not in the model'),specTable(DOCS.NOT_DRAWN));
+ if(PAGE.claims){box.append(el('h2','','Company claims'),el('p','',PAGE.claims.lead));for(const [t,refs] of PAGE.claims.rows)box.append(cite(t,refs))}
  box.append(el('h2','','Sources'));
  for(const s of DOCS.SOURCES){const a=el('a','',s.id+' · '+s.title);a.href=s.url;box.append(a,el('p','',s.gives))}
  return box;
