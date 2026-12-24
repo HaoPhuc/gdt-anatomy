@@ -1,0 +1,7 @@
+{
+ "scenarios": [
+  {"name": "install", "w": 1440, "h": 900, "reduced": true, "steps": [{"jsFile": ["common.js", "install.js"]}, {"js": "document.getElementById('tsInstall').click();await new Promise(r=>setTimeout(r,300));return 'PASS Install opens again'"}, {"shot": "install"}]},
+  {"name": "install-phone", "w": 390, "h": 844, "reduced": true, "dpr": 2, "mobile": true, "steps": [{"jsFile": ["common.js", "install.js"]}, {"js": "document.getElementById('tsInstall').click();document.querySelector('#instList .inst-j').click();await new Promise(r=>setTimeout(r,300));return 'PASS a joint opens'"}, {"shot": "install-phone"}]},
+  {"name": "install-small-desktop", "w": 1024, "h": 768, "reduced": true, "hash": "#theme=blueprint", "steps": [{"jsFile": ["common.js", "install.js"]}, {"js": "document.getElementById('tsInstall').click();document.getElementById('instKit').click();await new Promise(r=>setTimeout(r,300));return 'PASS the kit opens'"}, {"shot": "install-blueprint"}]}
+ ]
+}

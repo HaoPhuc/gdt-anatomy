@@ -1,0 +1,24 @@
+// install.js: the Install view. Runs after common.js; names no machine.
+const by=id=>document.getElementById(id);
+await settle();
+const total=A.docs.INSTALL.groups.reduce((n,g)=>n+A.piecesOf.get(g.part).length,0);
+by('tsInstall').click();await settle();
+ok(A.install.open&&A.install.pick.size===total&&document.querySelectorAll('#instList .inst-j').length===total,'Install lists one joint for each drawn piece');
+ok(by('instNote').textContent===A.docs.INSTALL.note&&/illustrative|schematic/i.test(by('instNote').textContent),'the top of the view says the joints are illustrative');
+ok(by('install').scrollWidth<=by('install').clientWidth+1&&document.documentElement.scrollWidth<=innerWidth,'Install fits the window');
+ok([...document.querySelectorAll('#instDoc .tw')].every(e=>e.scrollWidth<=e.clientWidth+1),'no kit table is cut at the side');
+const g=A.docs.INSTALL.groups[0],n=A.piecesOf.get(g.part).length,bolts=g.kit.find(k=>/bolts/i.test(k[0])),ids=[...A.install.pick].filter(id=>id.startsWith(g.id+'-'));
+ok(A.kitOf(ids).find(k=>k.title===bolts[0]).total===n*bolts[3],'the kit adds the drawn bolts of the selected joints');
+by('instNone').click();by('instList').querySelector('input').click();by('instList').querySelector('.inst-j').click();await settle();
+ok(A.install.pick.size===1&&(by('instDoc').textContent.match(/Awaiting owner data/g)||[]).length>=g.gaps.length+g.kit.length,'a joint sheet keeps its gaps open');
+const link=location.hash;ok(link.startsWith('#install='+A.install.joint),'the address names the joint');
+by('instAll').click();A.closeInstall();await settle();A.applyLink(link);await settle();
+ok(A.install.open&&A.install.pick.size===1&&A.install.joint===link.match(/install=([^&]+)/)[1],'an Install link restores the joint and the selection');
+const csv=A.csvOf([...A.install.pick]);ok(csv.includes('Awaiting owner data')&&csv.includes('Reference only'),'the CSV carries the gaps and the status');
+A.buildPack();ok(by('instPack').children.length===2,'print makes a kit page and one sheet for each joint');
+[...by('instDoc').querySelectorAll('button')].find(b=>/Show in/.test(b.textContent)).click();await settle();
+ok(!A.install.open&&A.iso.part===g.part&&!!A.iso.focus,'Show in the 3D view inspects that piece');
+A.endInspect();by('tsInstall').click();await settle();
+document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true}));await settle();
+ok(!A.install.open&&by('install').hidden,'Escape leaves Install');
+return out;

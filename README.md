@@ -13,6 +13,7 @@ Open [index.html](index.html) in a browser with WebGL. The page needs no build s
 - **How it works** explains one shot in six steps and lists the main dates.
 - **Lawson** places GDT on the Lawson chart next to four other machines.
 - Double-click a part to inspect it alone. **Take apart** moves its pieces in steps. Injectors and mirror coils come apart furthest.
+- **Install** lists the 20 separable joints that are drawn, adds up their drawn parts and prints or saves them as CSV. The joints are illustrative. Seals, torques and sizes read “Awaiting owner data”.
 - **Study tables** saves every value and source as one HTML file.
 - The cube menu switches between Colour, Greyscale, Blueprint and Hologram. **Copy link** keeps the current view.
 - On a phone, scroll down for the tables and tap **Diagram** to return.
@@ -82,6 +83,8 @@ node checks/geometry.mjs
 node checks/check.mjs . checks/smoke-core.json out/core
 node checks/check.mjs . checks/smoke-look.json out/look
 node checks/check.mjs . checks/smoke-phone.json out/phone
+node checks/check.mjs . checks/smoke-install.json out/install
+node checks/check.mjs . checks/parity.json out/parity
 node checks/pack.mjs
 node checks/check.mjs . checks/offline.json out/offline
 node hub/render.mjs

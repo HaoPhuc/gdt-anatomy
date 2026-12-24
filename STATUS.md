@@ -5,9 +5,10 @@ Updated 23 December 2026. The study is complete and committed locally. Nothing i
 | Check | Result |
 | --- | --- |
 | Data, release mode | 9 sections, 0 failures |
-| Geometry | 54 checks, all pass |
+| Geometry | 64 checks, all pass |
 | Browser: core, look, phone | 69, 82 and 36 checks, all pass |
 | Browser: every window size in all four themes | All pass |
+| Shared feature check (parity) and Install | 68 and 39 checks, all pass |
 | Packed offline file | 19 checks, all pass |
 | Independent review of numbers and code | 12 findings, all fixed |
 | Hub renders | Cutaway at 1800, 900 and 240 px, exploded and mirror coil at 1100 px |

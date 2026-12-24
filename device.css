@@ -271,3 +271,9 @@ dialog header{display:flex;align-items:center;justify-content:space-between;font
 @media(max-width:1500px){#inspPanel .tabs [role=tab] svg{display:none}}
 @media(max-width:1430px){#inspPanel .tabs[role=tablist]:has(#tPart:not([hidden])){gap:7px}
  #inspPanel .tabs:has(#tPart:not([hidden])) button[role=tab]{font-size:12px;letter-spacing:-.03em;padding-inline:0}}
+/* Install tables: the gap label wraps instead of leaving the table. */
+#install .await{white-space:normal}
+#install .tw table{min-width:0;width:100%;table-layout:auto}
+#install .tw :is(td,th){overflow-wrap:break-word}
+@media(max-width:1100px){#install .tw td,#install .tw th{padding-inline:6px}}
+@media(max-width:600px){#install .is-sheet .tw{font-size:12px}#install .tw :is(td,th){padding-inline:3px;white-space:normal}#install .tw .u{display:none}}

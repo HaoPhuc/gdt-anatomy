@@ -167,5 +167,20 @@
    ['The 2014 temperature record is not plotted, because that paper gives no energy confinement time.',['S7']],
    ['GDT studies the physics of mirrors and of neutron sources. It was not built to reach ignition.',['S2']]]
  };
- root.MACHINE_DOCS={SOURCES,GROUPS,PARTS,JOINS,ORDER,SUBMAP,SUBDOCS,GLOSSARY,NOT_DRAWN,PAGE,LAWSON,VESSEL_VIEW:{label:'Vessel',parts:['centralCell']}};
+ // Install view: separable joints that are drawn. Kit rows are [item, part, sub-part, drawn quantity].
+ const seal=['Seal','Seal type, material and replacement criteria'],bolts=['Fasteners','Thread, grade and torque'],leak=['Acceptance','Leak test and acceptance criteria'];
+ const INSTALL={status:'Reference only',rev:'Study R1',date:'2026-12-24',config:'GDT study model',
+  note:'The joints are illustrative. Sources show where the parts meet, but not how they are fastened. Use these sheets to identify model parts. They are no installation instructions.',
+  groups:[
+   {id:'beam',part:'nbi',name:'Beam injectors',size:'Beam duct flange',joint:'injector to vessel',ends:['Western port duct of the central cell','Valve plate of the beam duct'],tag:a,note:'Each injector meets one western port duct. The flange and its bolts are drawing choices.',
+    kit:[['Beam duct with valve plate','nbi','Beam duct',1],['Flange bolts','centralCell','Port ducts',16]],gaps:[seal,bolts,['Valve','Valve type and interlock'],['Alignment','Beam alignment procedure and tolerance'],leak]},
+   {id:'dump',part:'dumps',name:'Beam dumps',size:'Dump flange',joint:'dump to vessel',ends:['Eastern port duct of the central cell','Dump box'],tag:a,note:'Each dump closes one eastern port duct. The flange and its bolts are drawing choices.',
+    kit:[['Dump box','dumps','Dump box',1],['Dump plate','dumps','Dump plate',1],['Flange bolts','centralCell','Port ducts',16]],gaps:[seal,bolts,['Sensors','Sensor connections and cable route'],leak]},
+   {id:'tank',part:'expanders',name:'Expander tanks',size:'Neck flange',joint:'tank to mirror throat',ends:['Throat of the central cell','Neck of the expander tank'],tag:a,note:'The neck joins the throat behind the mirror coil. The flange and its bolts are drawing choices.',
+    kit:[['Neck','expanders','Neck',1],['Flange bolts','expanders','Neck',12]],gaps:[seal,bolts,['Lifting','Mass and lifting points of the tank'],leak]},
+   {id:'arc',part:'gun',name:'Arc plasma generator',size:'End flange',joint:'Generator to east tank',ends:['Outer end of the east tank','End flange of the generator'],tag:a,note:'The end flange carries the generator and closes the tank. Its bolts are a drawing choice.',
+    kit:[['Generator body','gun','Generator body',1],['End flange','gun','End flange',1],['Flange bolts','gun','End flange',20]],gaps:[seal,bolts,['Supplies','Gas, cooling and electrical connections'],leak]},
+   {id:'window',part:'ecrh',name:'Microwave launcher',size:'Window flange',joint:'Window to vessel',ends:['Rear wall of the central cell','Window flange'],tag:a,note:'The window lets microwaves in and keeps air out. The flange and its bolts are drawing choices.',
+    kit:[['Window flange','ecrh','Window flange',1],['Flange bolts','ecrh','Window flange',12]],gaps:[['Window','Window material and thickness'],seal,bolts,leak]}]};
+ root.MACHINE_DOCS={INSTALL,SOURCES,GROUPS,PARTS,JOINS,ORDER,SUBMAP,SUBDOCS,GLOSSARY,NOT_DRAWN,PAGE,LAWSON,VESSEL_VIEW:{label:'Vessel',parts:['centralCell']}};
 })(globalThis);

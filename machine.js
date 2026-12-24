@@ -4,6 +4,7 @@
 // figure 1.2 (±1 cm in radius). "assumed" = drawing choice. Flanges, bolts, ribs, ports, clamps and feet are illustrative.
 (function(root){
   const D={
+    bolts:{beam:16,neck:12,gun:20,window:12}, // drawn bolts on each separable joint, assumed
     cellCoils:{ // [x, outer r, axial width, inner r]; x from the layout, sections from the coil drawing
       west:[[-30,61,5,57],[-92,62.5,5,57],[-151,66,9,57],[-211,64.5,18,57],[-265,67,18,57],[-311,38.5,15.5,27]],
       east:[[28,61,5,57],[89,62.5,5,57],[148,66,9,57],[208,64.5,18,57],[262,67,18,57],[309,38.5,15.5,27]]},
@@ -267,7 +268,7 @@
       ...(front?[]:[duct(R,E.window,E.window+1,E.x,0,0,54),radial(revolve(band(52,54,E.window+1,13)),E.x,0)])]);
     halves(cell,'steel2','Port ducts',(s,front)=>lines.filter(l=>l.front===front).flatMap(l=>[
       duct(R,B.bore,B.duct,0,l.tilt,l.phi,l.end),
-      ...[revolve(band(l.end-2.4,l.end,B.duct,20.5)),revolve(band(l.end-17,l.end-15.6,B.duct,16.8)),...heads(around(16,l.end-2.9,18.6),.95,1),
+      ...[revolve(band(l.end-2.4,l.end,B.duct,20.5)),revolve(band(l.end-17,l.end-15.6,B.duct,16.8)),...heads(around(D.bolts.beam,l.end-2.9,18.6),.95,1),
         ...seq(4,i=>fin([[l.end-15.6,B.duct-.1],[l.end-2.4,B.duct-.1],[l.end-2.4,19.5]],.9,45+90*i))].map(g=>g.applyMatrix4(l.frame))]),{ref:'ducts'});
 
     // Cone, gas valve band, throat and flare. Distances run outward from the midplane, so one outline serves both ends.
@@ -312,7 +313,7 @@
       for(const front of [false,true])tag(pc,paint.instanced(head,'bolt',list.filter(b=>b.front===front).map(b=>b.m),{part:'expanders'}),'Tank',{front});
       halves(pc,'blue','Neck',(s,front)=>[...half([[[n0+k*G,r1],[n1,r1],[n1,r2],[n2,r2],[n2,r2-W],[n1+k*W,r2-W],[n1+k*W,r1-W],[n0+k*G,r1-W]],
         band(n0+k*G,n0+k*1.6,r1,r1+2.6),band(n1+k*3,n1+k*4.6,r2,r2+4),band(n1+k*4.8,n1+k*6.4,r2,r2+4)],s),
-        ...heads(around(12,n0+k*2,r1+1.4),.6,.8,front),...heads(around(24,n1+k*6.8,r2+2.3),.8,.8,front),
+        ...heads(around(D.bolts.neck,n0+k*2,r1+1.4),.6,.8,front),...heads(around(24,n1+k*6.8,r2+2.3),.8,.8,front),
         ...(k<0?port(r2,5.5,-412,front?180:0,42):[])],{ex:V(-k*70,0,0),ref:'neck-'+side});
     }
 
@@ -407,7 +408,7 @@
       ...along([box(1.6,20.8,9,-2.25)],flat),...along([box(1.6,20.8,9,-2.65)],focus),
       ...[flat,focus].flatMap(m=>along([-1,1].flatMap(s=>[rod(.6,-6,-3,s*6,3,8),rod(1.1,-6.6,-5.4,s*6,3,6),rod(.6,-6,-3,s*6,-3,8),rod(1.1,-6.6,-5.4,s*6,-3,6)]),m)),
       ...along([box(3.4,3.8,3,24,8.5,0),box(3.4,3.8,3,24,-8.5,0)],guide)],'steel2','Mirrors',{ex:V(0,18,8)});
-    solid(ecrh,[revolve([[54.1,E.window],[54.1,13],[56.2,13],[56.2,7],[55.5,7],[55.5,E.window]]),...heads(around(12,56.6,11.4),.7,.8)].map(g=>radial(g,E.x,0)),'steel','Window flange',{ex:V(0,7,0),ref:'window'});
+    solid(ecrh,[revolve([[54.1,E.window],[54.1,13],[56.2,13],[56.2,7],[55.5,7],[55.5,E.window]]),...heads(around(D.bolts.window,56.6,11.4),.7,.8)].map(g=>radial(g,E.x,0)),'steel','Window flange',{ex:V(0,7,0),ref:'window'});
     solid(ecrh,radial(revolve(band(54.3,55.4,0,E.window-.05)),E.x,0),'glass','Window flange',{ex:V(0,7,0)});
 
     // ---------- Arc generator, gas boxes ----------
@@ -416,7 +417,7 @@
     solid(gun,[revolve([[b0,3],[b0,br],[b0+3,br],[b0+3,br-.9],...washers,[b1-10,br-.9],[b1-10,br],[b1+.6,br],[b1+.6,0],[b1-14,0],[b1-14,3]]),
       revolve([[tip,3.4],[tip,6.4],[tip+3,Q.tip[2]],[b0,Q.tip[2]],[b0,3],[tip+8,3]]),
       ...seq(4,i=>rod(.8,b0+1,b1+.6,br+.8).rotateX((45+90*i)*DEG))],'copper','Generator body',{ex:V(-60,0,0),ref:'gun'});
-    solid(gun,[revolve([[f0,0],[f0,fr],[f1,fr],[f1,24],[f1-2,22],[f1-2,0]]),...heads(around(20,f1+.6,31),1.3,1.2),
+    solid(gun,[revolve([[f0,0],[f0,fr],[f1,fr],[f1,24],[f1-2,22],[f1-2,0]]),...heads(around(D.bolts.gun,f1+.6,31),1.3,1.2),
       ...seq(4,i=>rod(1.8,f1-2,f1+4,12).rotateX(i*90*DEG))],'steel','End flange',{ex:V(35,0,0),ref:'gunFlange'});
     for(const side of sides){
       const k=sign[side],x=D.gas[side],q=d=>x+k*d,pc=component('gas',name[side],V(k*70,0,0));

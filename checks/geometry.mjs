@@ -47,6 +47,13 @@ check(near(-west.mid,limits[0]*100,1)&&near(east.mid,limits[1]*100,1),'limiters 
 check(near(2*span('gun',0,'gunFlange').r,70,1.5)&&near(box(of('gun')[0].children).min.x,D.gun.tip[0],.5),'the arc generator keeps its tip and flange');
 check(near(box(ref(of('ecrh')[0],'window')).getCenter(V()).x,-row('ecrh','Position')[0]*100,1),'the microwave window keeps its position');
 
+// Install: every joint belongs to a drawn part, every kit item to a drawn sub-part, and bolt counts are the drawn ones.
+const boltsOf={beam:'beam',dump:'beam',tank:'neck',arc:'gun',window:'window'};
+for(const g of docs.INSTALL.groups){
+  check(of(g.part).length>0&&g.kit.every(([,p,s])=>of(p).some(q=>q.children.some(m=>m.userData.sub===s))),'Install '+g.id+' lists drawn components');
+  check(g.kit.filter(k=>/bolts/.test(k[0])).every(k=>k[3]===D.bolts[boltsOf[g.id]])&&g.gaps.length>2,'Install '+g.id+' counts the drawn bolts and names its gaps');
+}
+
 // Paths that must be open.
 const hits=(skip,from,dir,far)=>new T.Raycaster(from,dir.clone().normalize(),0,far).intersectObjects(pieces.filter(p=>!skip.includes(p.userData.part)),true);
 const axis=hits(['plasma'],V(D.gun.tip[0]-1,0,0),V(-1,0,0),2000);
